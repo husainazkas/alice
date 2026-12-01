@@ -1,3 +1,61 @@
+## 1.4.0
+
+* Updated `alice` dependency to `^2.0.0`.
+
+## 1.3.4
+
+* Added screenshots and icon configuration.
+* Updated alice dependency to ^1.11.1.
+
+## 1.3.3
+
+* Updated alice dependency to ^1.11.0.
+
+## 1.3.2
+
+## 1.3.1
+
+* Updated alice dependency to ^1.9.0.
+
+## 1.3.0
+
+* Updated "alice" dependency to ^1.8.0.
+* Migrated to the new strict public API.
+
+## 1.2.5
+
+* Updated alice dependency to ^1.7.0.
+
+## 1.2.4
+
+* Updated `alice` dependency to `^1.6.0`.
+
+## 1.2.3
+
+* Updated `alice` dependency to `^1.5.0`.
+
+## 1.2.2
+
+* Updated `alice` dependency to `^1.4.0`.
+
+## 1.2.1
+
+* Updated `alice` dependency to `^1.3.0`.
+
+## 1.2.0
+
+* Fixed copying of HTTP request headers (by @FirentisTFW).
+* Updated package README with setup instructions and badges.
+* Updated dependencies.
+
+## 1.1.1
+
+* Updated dependencies.
+
+# 1.1.0
+
+* Updated dependencies.
+
 # 1.0.7
 
 * [BREAKING_CHANGE] Set minimal supported Flutter version 3.29 and Dart 3.7.

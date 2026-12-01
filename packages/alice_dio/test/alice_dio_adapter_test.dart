@@ -1,12 +1,7 @@
+import 'package:alice/alice.dart';
+
 import 'dart:io';
 
-import 'package:alice/core/alice_core.dart';
-import 'package:alice/model/alice_form_data_file.dart';
-import 'package:alice/model/alice_from_data_field.dart';
-import 'package:alice/model/alice_http_call.dart';
-import 'package:alice/model/alice_http_error.dart';
-import 'package:alice/model/alice_http_response.dart';
-import 'package:alice/model/alice_log.dart';
 import 'package:alice_dio/alice_dio_adapter.dart';
 import 'package:alice_test/alice_test.dart';
 import 'package:dio/dio.dart';
@@ -184,7 +179,9 @@ void main() {
           const AliceFormDataField('name', 'Alice'),
           const AliceFormDataField('surname', 'test'),
         ],
-        formDataFiles: [AliceFormDataFile(name, "application/octet-stream", 0)],
+        formDataFiles: [
+          AliceFormDataFile(name, "image/png", file.lengthSync()),
+        ],
         body: 'Form data',
         headers: {'content-type': 'multipart/form-data'},
       );
@@ -218,7 +215,9 @@ void main() {
       verify(
         () => aliceCore.addResponse(any(that: nextResponseMatcher), any()),
       );
-      file.deleteSync();
+      try {
+        file.deleteSync();
+      } catch (_) {}
     });
   });
 

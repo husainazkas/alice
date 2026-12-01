@@ -1,6 +1,25 @@
 name: alice_workspace
-
 environment:
-  sdk: ">=3.0.0 <4.0.0"
-dev_dependencies:
-  melos: ^6.0.0
+  sdk: ">=3.13.0 <4.0.0"
+
+workspace:
+  - packages/alice
+  - packages/alice_notification
+  - packages/alice_chopper
+  - packages/alice_dio
+  - packages/alice_http
+  - packages/alice_http_client
+  - packages/alice_objectbox
+  - packages/alice_test
+  - packages/alice_graphql_client
+  - examples/alice
+  - examples/alice_chopper
+  - examples/alice_dio
+  - examples/alice_graphql_client
+  - examples/alice_http
+  - examples/alice_http_client
+  - examples/alice_objectbox
+  - examples/alice_retrofit
+
+dependency_overrides:
+  test_api: 0.7.15

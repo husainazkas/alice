@@ -1,12 +1,12 @@
 import 'dart:io';
 
 import 'package:alice/alice.dart';
-import 'package:alice/model/alice_configuration.dart';
 import 'package:alice_dio/alice_dio_adapter.dart';
+import 'package:alice_notification/alice_notification.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
-import 'package:path_provider/path_provider.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
 void main() => runApp(const MyApp());
 
@@ -20,7 +20,14 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   late final AliceDioAdapter _aliceDioAdapter = AliceDioAdapter();
 
-  final configuration = AliceConfiguration();
+  final configuration = AliceConfiguration(
+    showShareButton: true,
+    showOverlayBubble: true,
+    notificationAdapter: AliceLocalNotification(),
+    redactedHeaders: {'authorization', 'x-api-key', 'cookie'},
+    redactedBodyKeys: {'password', 'token', 'secret', 'client_secret'},
+  );
+
   late final Alice _alice = Alice(configuration: configuration)
     ..addAdapter(_aliceDioAdapter);
 
@@ -33,9 +40,7 @@ class _MyAppState extends State<MyApp> {
       navigatorKey: _alice.getNavigatorKey(),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Alice + Dio - Example'),
-        ),
+        appBar: AppBar(title: const Text('Alice + Dio - Example')),
         body: Container(
           padding: const EdgeInsets.all(16),
           child: ListView(
@@ -48,20 +53,17 @@ class _MyAppState extends State<MyApp> {
               ),
               ElevatedButton(
                 onPressed: _runDioRequests,
-                child: const Text(
-                  'Run Dio HTTP Requests',
-                ),
+                child: const Text('Run Dio HTTP Requests'),
               ),
               const SizedBox(height: 8),
               const Text(
-                  style: TextStyle(fontSize: 14),
-                  'After clicking on buttons above, you should receive notification.'
-                  ' Click on it to show inspector. You can also shake your device or click button below.'),
+                style: TextStyle(fontSize: 14),
+                'After clicking on button above, you should receive notification.'
+                ' Click on it to show inspector. You can also shake your device or click button below.',
+              ),
               ElevatedButton(
                 onPressed: _runHttpInspector,
-                child: const Text(
-                  'Run HTTP Inspector',
-                ),
+                child: const Text('Run HTTP Inspector'),
               ),
             ],
           ),
@@ -76,15 +78,45 @@ class _MyAppState extends State<MyApp> {
       'body': 'bar',
       'userId': '1',
     };
-    _dio.get<void>(
-      'https://httpbin.org/redirect-to?url=https%3A%2F%2Fhttpbin.org',
+
+    final Map<String, dynamic> complexJsonBody = {
+      'title': 'Alice JSON Viewer Example',
+      'active': true,
+      'id': 42,
+      'tags': ['flutter', 'dio', 'inspector', 'json'],
+      'user': {
+        'name': 'John Doe',
+        'email': 'john.doe@example.com',
+        'roles': ['admin', 'user'],
+      },
+      'metadata': null,
+    };
+
+    _alice.tag(tag: 'test-flow', maxCalls: 2);
+    _dio.post<void>(
+      'https://jsonplaceholder.typicode.com/posts',
+      data: complexJsonBody,
     );
+    _dio.get<void>('https://jsonplaceholder.typicode.com/users/1');
+
+    // Test duplicate detection by calling the same endpoint twice in a row
+    _dio.get<void>('https://jsonplaceholder.typicode.com/todos/1');
+    _dio.get<void>('https://jsonplaceholder.typicode.com/todos/1');
     _dio.delete<void>('https://httpbin.org/status/500');
     _dio.delete<void>('https://httpbin.org/status/400');
     _dio.delete<void>('https://httpbin.org/status/300');
     _dio.delete<void>('https://httpbin.org/status/200');
     _dio.delete<void>('https://httpbin.org/status/100');
-    _dio.post<void>('https://jsonplaceholder.typicode.com/posts', data: body);
+    _dio.post<void>(
+      'https://jsonplaceholder.typicode.com/posts',
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer test_jwt_token',
+          'X-Api-Key': 'secret_key_123',
+        },
+      ),
+      data: {'password': 'secret_password', 'token': 'private_token', ...body},
+    );
     _dio.get<void>(
       'https://jsonplaceholder.typicode.com/posts',
       queryParameters: {'test': 1},
@@ -128,6 +160,22 @@ class _MyAppState extends State<MyApp> {
     );
 
     _dio.get<void>('http://dummy.restapiexample.com/api/v1/employees');
+
+    _runXmlRequests();
+  }
+
+  void _runXmlRequests() {
+    // Standard application/xml
+    _dio.get<void>('https://httpbin.org/xml');
+
+    // Standard text/xml
+    _dio.get<void>('https://www.w3schools.com/xml/plant_catalog.xml');
+
+    // image/svg+xml response
+    _dio.get<void>('https://www.w3.org/Graphics/SVG/1998/10/W3CFS.svg');
+    _dio.get<void>(
+      'https://dev.w3.org/SVG/tools/svgweb/samples/svg-files/tiger.svg',
+    );
   }
 
   void _runHttpInspector() {

@@ -1,32 +1,32 @@
 name: alice_objectbox_example
 description: "Alice + ObjectBox + HTTP package - Example"
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+publish_to: 'none'
+homepage: https://github.com/jhomlala/alice
+repository: https://github.com/jhomlala/alice
+issue_tracker: https://github.com/jhomlala/alice/issues
+resolution: workspace
 version: 1.0.0+2
 
 environment:
-  sdk: ">=3.7.0 <4.0.0"
+  sdk: ">=3.13.0 <4.0.0"
 
 dependencies:
+  material_ui: ^1.2.0
   flutter:
     sdk: flutter
   alice:
+    workspace: true
   alice_http:
+    workspace: true
   alice_objectbox:
+    workspace: true
   cupertino_icons: ^1.0.8
   http: ^1.4.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
-
-dependency_overrides:
-  alice:
-    path: ../../packages/alice
-  alice_http:
-    path: ../../packages/alice_http
-  alice_objectbox:
-    path: ../../packages/alice_objectbox
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true

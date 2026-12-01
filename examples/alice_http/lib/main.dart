@@ -1,8 +1,7 @@
 import 'package:alice/alice.dart';
-import 'package:alice/model/alice_configuration.dart';
 import 'package:alice_http/alice_http_adapter.dart';
 import 'package:alice_http/alice_http_extensions.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 
 void main() => runApp(const MyApp());
@@ -27,9 +26,7 @@ class _MyAppState extends State<MyApp> {
       navigatorKey: _alice.getNavigatorKey(),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Alice + HTTP package - Example'),
-        ),
+        appBar: AppBar(title: const Text('Alice + HTTP package - Example')),
         body: Container(
           padding: const EdgeInsets.all(16),
           child: ListView(
@@ -42,9 +39,7 @@ class _MyAppState extends State<MyApp> {
               ),
               ElevatedButton(
                 onPressed: _runHttpHttpRequests,
-                child: const Text(
-                  'Run http/http HTTP Requests',
-                ),
+                child: const Text('Run http/http HTTP Requests'),
               ),
               const SizedBox(height: 8),
               const Text(
@@ -55,9 +50,7 @@ class _MyAppState extends State<MyApp> {
               ),
               ElevatedButton(
                 onPressed: _runHttpInspector,
-                child: const Text(
-                  'Run HTTP Inspector',
-                ),
+                child: const Text('Run HTTP Inspector'),
               ),
             ],
           ),
@@ -73,9 +66,12 @@ class _MyAppState extends State<MyApp> {
       'userId': '1',
     };
 
+    _alice.tag(tag: 'test-flow');
     http
         .post(Uri.https('jsonplaceholder.typicode.com', '/posts'), body: body)
         .interceptWithAlice(_aliceHttpAdapter, body: body);
+
+    _alice.clearTag();
 
     http
         .get(Uri.https('jsonplaceholder.typicode.com', '/posts'))
@@ -129,41 +125,31 @@ class _MyAppState extends State<MyApp> {
 
     http
         .post(
-          Uri.https(
-            'jsonplaceholder.typicode.com',
-            '/posts',
-            {'key1': 'value1'},
-          ),
+          Uri.https('jsonplaceholder.typicode.com', '/posts', {
+            'key1': 'value1',
+          }),
           body: body,
         )
         .interceptWithAlice(_aliceHttpAdapter, body: body);
 
     http
         .post(
-          Uri.https(
-            'jsonplaceholder.typicode.com',
-            '/posts',
-            {
-              'key1': 'value1',
-              'key2': 'value2',
-              'key3': 'value3',
-            },
-          ),
+          Uri.https('jsonplaceholder.typicode.com', '/posts', {
+            'key1': 'value1',
+            'key2': 'value2',
+            'key3': 'value3',
+          }),
           body: body,
         )
         .interceptWithAlice(_aliceHttpAdapter, body: body);
 
     http
         .get(
-          Uri.https(
-            'jsonplaceholder.typicode.com',
-            '/test/test',
-            {
-              'key1': 'value1',
-              'key2': 'value2',
-              'key3': 'value3',
-            },
-          ),
+          Uri.https('jsonplaceholder.typicode.com', '/test/test', {
+            'key1': 'value1',
+            'key2': 'value2',
+            'key3': 'value3',
+          }),
         )
         .then((response) => _aliceHttpAdapter.onResponse(response));
   }

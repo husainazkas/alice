@@ -1,3 +1,118 @@
+## Unreleased
+
+* Refactored README documentation for clearer structure, scannability, and voice.
+
+## 2.0.0
+
+* Extracted local OS notifications into separate package `alice_notification` with `AliceNotificationAdapter` interface to eliminate native dependencies from core Alice.
+* Added built-in draggable floating overlay bubble (`showOverlayBubble: true`) with live call counts, Alice color coding (green for successes, orange for redirects and in-flight spinning loader, red for errors). The bubble automatically stays hidden until at least one HTTP call is recorded.
+* Added programmatic bubble controls: `alice.showOverlayBubble()`, `alice.hideOverlayBubble()`, and `alice.isOverlayBubbleVisible`.
+* Added capture-time security redaction for sensitive headers, cookies, query parameters, form fields, and JSON/Map bodies (`redactedHeaders`, `redactedBodyKeys`, `redactionReplacement`).
+* Added Dart VM Service extensions (`ext.alice.getCalls`, `ext.alice.getCallDetails`, `ext.alice.getStats`, `ext.alice.clearCalls`, `ext.alice.openInspector`) in debug mode for IDE and MCP agent querying.
+* Added developer power tools to JSON viewer: long-press on any node to copy JSONPath, value, or subtree.
+* Fixed code snippets, constructor examples, broken APIs, and duplicate sections across documentation and README files.
+
+## 1.11.1
+
+* Added logo and screenshot configuration to adapter and storage packages.
+* Fixed `No MaterialLocalizations found` crash when opening dialogs (request replay, sort, clear logs, export) in apps using standard Flutter `MaterialApp` ([@AHAHACUK](https://github.com/AHAHACUK), [#331](https://github.com/jhomlala/alice/issues/331)).
+* Bumped `equatable` dependency to `^3.0.0`.
+
+## 1.11.0
+
+* Fixed `image/svg+xml` responses being routed to `Image.network()`, causing an `Invalid image data` crash in the inspector. SVGs are now displayed as a collapsible XML tree instead ([@PiotrRogulski](https://github.com/PiotrRogulski), [#329](https://github.com/jhomlala/alice/issues/329)).
+* Added `XmlViewer` widget: a collapsible tree viewer for XML response bodies (elements, attributes, text nodes), mirroring the existing `JsonViewer`.
+* Added `xml` package as a direct dependency (was already transitively included at 7.0.1).
+
+## 1.10.0
+
+* Added programmatic call tagging (e.g. `alice.tag(tag: 'login-flow')`) and UI tag indicators.
+* Added automatic N+1 duplicate request detection and UI duplicate badges.
+
+## 1.9.0
+
+* Fixed Flutter Web Wasm compatibility by isolating `flutter_local_notifications` behind conditional imports.
+* Added unit tests for `AliceNotificationService` stub implementation.
+* Fixed timeline issue.
+
+## 1.8.0
+
+* Enforced strict public API by moving internal logic to lib/src.
+* Renamed Utils to AliceUtils.
+
+## 1.7.1
+
+* Updated README with new screenshots and structure.
+
+## 1.7.0
+
+* Added an interactive Gantt chart Timeline tab to visually inspect staggered HTTP calls over time.
+* Added unit tests for the Timeline screen.
+* Restructured the project to adopt a cleaner architecture:
+    * Moved side-effect driven operations (logger, storage, notification, logcat) to `lib/services`.
+    * Moved platform abstractions (shake detector, package info) to `lib/services`.
+    * Extracted export-related logic (Text, HAR, Export Manager) to a dedicated `lib/export` directory.
+    * Moved pure functions and utilities to `lib/utils`.
+    * Cleaned up `lib/core` to strictly contain central orchestration and core configuration.
+    * Renamed all `Helper` classes (Permission, Replay, Share, Export, FileSave, Notification) to `Service` (or `Utils` where appropriate) for consistency.
+    * Migrated unit tests to match the new project structure.
+* Added Request Replay feature allowing developers to resend logged HTTP calls directly from the Alice call details view, with replay indication badges and interceptor bypass.
+* Revamped the Stats screen into a modern, actionable dashboard:
+    * Replaced the text-heavy list with a grid of high-level metrics (Total Calls, Avg Time, Data Transferred, Pending).
+    * Introduced visual Ratio Bars for Status Codes and HTTP Methods distribution.
+    * Added actionable insight lists for "Top 3 Slowest", "Recent Errors", and "Largest Payloads" with direct navigation to call details.
+    * Removed non-actionable metrics (Min Time, Secured vs Unsecured).
+
+## 1.6.0
+
+* Fixed Flutter Web WASM compatibility by isolating `share_plus` behind conditional imports.
+* Added clipboard fallback for sharing logs on Web platforms.
+* Added advanced search filters in inspector UI (e.g. `status:200`, `method:GET`, `host:google.com`, `client:dio`, `duration:100`).
+* Added search help dialog explaining advanced filter syntax.
+* Added unit tests for advanced search filters and translations.
+* Refactored search filter logic into a separate `AliceSearchFilter` class.
+* Added HAR (HTTP Archive 1.2) export support.
+* Refactored `AliceExportHelper` to support multiple export formats via `AliceExporter` interface.
+* Added `AliceExportFormatDialog` to allow users to choose between TXT and HAR export formats.
+* Added `AliceLoadingDialog` to show progress during export and share operations.
+
+## 1.5.0
+
+* Added comprehensive unit tests for `AliceCookie` and platform-specific logger behavior.
+* Removed dart:io dependencies to support Flutter Web.
+* Added interactive tree-based JSON viewer for request and response bodies.
+
+## 1.4.0
+
+* Fixed destructive mutation of HTTP calls list when searching in inspector UI (by @tiwariritesh1700).
+* Added `notificationLargeIcon` support to `AliceConfiguration` (by @husainazkas).
+* Added SelectionArea to Alice screens (by @JanArlukiewicz).
+* Hardcoded `presentBanner: false` for iOS notifications to prevent intrusive banners on every HTTP request.
+
+## 1.3.0
+
+* Added Retrofit support and example project.
+* Added GraphQL support and example project.
+* Migrated to `material_ui` package.
+* Migrated documentation to Docusaurus for better search and structure.
+
+## 1.2.0
+
+* Updated Excluded media directory from package publication.
+* Updated Replaced open_filex with open_file (^4.0.0) (by @kostadin-damyanov-prime).
+* Added support for share curl option (by @thanhnt-mdev).
+* Added sharePositionOrigin support for iOS (by @thanhnt-mdev).
+* Added FAB menu for share and share curl.
+* Added support for Linux, macOS, Windows, and Web.
+
+## 1.1.2
+
+* Updated dependencies.
+
+## 1.1.1
+
+* Updated dependencies.
+
 # 1.0.0
 
 * [BREAKING_CHANGE] Set minimal supported Flutter version 3.29 and Dart 3.7.
@@ -74,8 +189,7 @@
 
 # 1.0.0-dev.1
 
-* [BREAKING_CHANGE] Extracted http clients interceptors to separate packages. See migration guide
-  here.
+* [BREAKING_CHANGE] Extracted http clients interceptors to separate packages.
 * [BREAKING_CHANGE] Removed
   methods: `getChopperInterceptor`, `onHttpResponse`, `onHttpClientResponse`, `getDioInterceptor`
   from `Alice` class.

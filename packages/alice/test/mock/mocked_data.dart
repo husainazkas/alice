@@ -1,6 +1,6 @@
-import 'package:alice/model/alice_http_call.dart';
-import 'package:alice/model/alice_http_request.dart';
-import 'package:alice/model/alice_http_response.dart';
+import 'package:alice/src/model/alice_http_call.dart';
+import 'package:alice/src/model/alice_http_request.dart';
+import 'package:alice/src/model/alice_http_response.dart';
 
 class MockedData {
   static AliceHttpCall getHttpCallWithResponseStatus({
@@ -26,19 +26,17 @@ class MockedData {
   static AliceHttpCall getFilledHttpCall() =>
       AliceHttpCall(DateTime.now().microsecondsSinceEpoch)
         ..loading = false
-        ..request =
-            (AliceHttpRequest()
-              ..headers = {}
-              ..body = '{"id": 0}'
-              ..contentType = "application/json"
-              ..size = 0
-              ..time = DateTime.now())
-        ..response =
-            (AliceHttpResponse()
-              ..headers = {}
-              ..body = '{"id": 0}'
-              ..size = 0
-              ..time = DateTime.now())
+        ..request = (AliceHttpRequest()
+          ..headers = {}
+          ..body = '{"id": 0}'
+          ..contentType = "application/json"
+          ..size = 0
+          ..time = DateTime.now())
+        ..response = (AliceHttpResponse()
+          ..headers = {}
+          ..body = '{"id": 0}'
+          ..size = 0
+          ..time = DateTime.now())
         ..method = "POST"
         ..endpoint = "/test"
         ..server = "https://test.com"

@@ -1,29 +1,32 @@
 name: alice_dio_example
 description: "A project to showcase dio and alice integration."
 publish_to: 'none'
+homepage: https://github.com/jhomlala/alice
+repository: https://github.com/jhomlala/alice
+issue_tracker: https://github.com/jhomlala/alice/issues
+resolution: workspace
 
 version: 1.0.0+3
 
 environment:
-  sdk: ">=3.7.0 <4.0.0"
+  sdk: ">=3.13.0 <4.0.0"
 
 dependencies:
+  material_ui: ^1.2.0
   flutter:
     sdk: flutter
   alice:
+    workspace: true
   alice_dio:
+    workspace: true
+  alice_notification:
+    workspace: true
   path_provider:
   path:
   dio: ^5.8.0+1
 
 dev_dependencies:
-  flutter_lints: ^5.0.0
-
-dependency_overrides:
-  alice:
-    path: ../../packages/alice
-  alice_dio:
-    path: ../../packages/alice_dio
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true

@@ -1,5 +1,4 @@
 import 'package:alice/alice.dart';
-import 'package:alice/model/alice_configuration.dart';
 import 'package:alice_chopper/alice_chopper_adapter.dart';
 import 'package:alice_chopper_example/interceptors/json_content_type_inerceptor.dart';
 import 'package:alice_chopper_example/interceptors/json_headers_interceptor.dart';
@@ -22,7 +21,7 @@ import 'package:chopper/chopper.dart';
 import 'package:alice_chopper_example/services/photos_service.dart';
 import 'package:alice_chopper_example/services/todos_service.dart';
 import 'package:alice_chopper_example/services/users_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const MyApp());
 
@@ -68,15 +67,15 @@ class _MyAppState extends State<MyApp> {
   );
 
   late final AlbumsService albumsService = _chopper.getService<AlbumsService>();
-  late final ArticlesService articlesService =
-      _chopper.getService<ArticlesService>();
-  late final CommentsService commentsService =
-      _chopper.getService<CommentsService>();
+  late final ArticlesService articlesService = _chopper
+      .getService<ArticlesService>();
+  late final CommentsService commentsService = _chopper
+      .getService<CommentsService>();
   late final PhotosService photosService = _chopper.getService<PhotosService>();
   late final TodosService todosService = _chopper.getService<TodosService>();
   late final UsersService usersService = _chopper.getService<UsersService>();
-  late final BrokenArticlesService brokenArticlesService =
-      _chopper.getService<BrokenArticlesService>();
+  late final BrokenArticlesService brokenArticlesService = _chopper
+      .getService<BrokenArticlesService>();
 
   /// Albums HTTP requests
   Future<void> _albumsRequests() async {
@@ -84,44 +83,14 @@ class _MyAppState extends State<MyApp> {
     albumsService.getAll(userId: 1);
     albumsService.get(1);
     albumsService.getPhotos(1);
-    albumsService.post(
-      const Album(
-        title: 'foo',
-        userId: 1,
-      ),
-    );
-    albumsService.put(
-      1,
-      const Album(
-        id: 1,
-        title: 'bar',
-        userId: 1,
-      ),
-    );
-    albumsService.patch(
-      1,
-      const Album(
-        id: 1,
-        title: 'baz',
-        userId: 1,
-      ),
-    );
+    albumsService.post(const Album(title: 'foo', userId: 1));
+    albumsService.put(1, const Album(id: 1, title: 'bar', userId: 1));
+    albumsService.patch(1, const Album(id: 1, title: 'baz', userId: 1));
     albumsService.delete(1);
-    albumsService.put(
-      123456,
-      const Album(
-        id: 123456,
-        title: 'qux',
-        userId: 1,
-      ),
-    );
+    albumsService.put(123456, const Album(id: 123456, title: 'qux', userId: 1));
     albumsService.patch(
       123456,
-      const Album(
-        id: 123456,
-        title: 'quux',
-        userId: 1,
-      ),
+      const Album(id: 123456, title: 'quux', userId: 1),
     );
     albumsService.get(123456);
     albumsService.delete(123456);
@@ -131,51 +100,25 @@ class _MyAppState extends State<MyApp> {
   Future<void> _articlesRequests() async {
     articlesService.getAll();
     articlesService.getAll(userId: 2);
-    articlesService.post(
-      const Article(
-        title: 'foo',
-        body: 'bar',
-        userId: 1,
-      ),
-    );
+    articlesService.post(const Article(title: 'foo', body: 'bar', userId: 1));
     articlesService.get(1);
     articlesService.getComments(1);
     articlesService.put(
       1,
-      const Article(
-        id: 1,
-        title: 'baz',
-        body: 'qux',
-        userId: 1,
-      ),
+      const Article(id: 1, title: 'baz', body: 'qux', userId: 1),
     );
     articlesService.patch(
       1,
-      const Article(
-        id: 1,
-        title: 'lorem',
-        body: 'ipsum',
-        userId: 1,
-      ),
+      const Article(id: 1, title: 'lorem', body: 'ipsum', userId: 1),
     );
     articlesService.delete(1);
     articlesService.put(
       123456,
-      const Article(
-        id: 123456,
-        title: 'dolor',
-        body: 'sit',
-        userId: 1,
-      ),
+      const Article(id: 123456, title: 'dolor', body: 'sit', userId: 1),
     );
     articlesService.patch(
       123456,
-      const Article(
-        id: 123456,
-        title: 'amet',
-        body: 'consectetur',
-        userId: 1,
-      ),
+      const Article(id: 123456, title: 'amet', body: 'consectetur', userId: 1),
     );
     articlesService.get(123456);
     articlesService.delete(123456);
@@ -251,49 +194,23 @@ class _MyAppState extends State<MyApp> {
     todosService.getAll();
     todosService.getAll(userId: 1);
     todosService.get(1);
-    todosService.post(
-      const Todo(
-        title: 'foo',
-        completed: false,
-        userId: 1,
-      ),
-    );
+    todosService.post(const Todo(title: 'foo', completed: false, userId: 1));
     todosService.put(
       1,
-      const Todo(
-        id: 1,
-        title: 'bar',
-        completed: false,
-        userId: 1,
-      ),
+      const Todo(id: 1, title: 'bar', completed: false, userId: 1),
     );
     todosService.patch(
       1,
-      const Todo(
-        id: 1,
-        title: 'baz',
-        completed: false,
-        userId: 1,
-      ),
+      const Todo(id: 1, title: 'baz', completed: false, userId: 1),
     );
     todosService.delete(1);
     todosService.put(
       123456,
-      const Todo(
-        id: 123456,
-        title: 'qux',
-        completed: false,
-        userId: 1,
-      ),
+      const Todo(id: 123456, title: 'qux', completed: false, userId: 1),
     );
     todosService.patch(
       123456,
-      const Todo(
-        id: 123456,
-        title: 'quux',
-        completed: false,
-        userId: 1,
-      ),
+      const Todo(id: 123456, title: 'quux', completed: false, userId: 1),
     );
     todosService.get(123456);
     todosService.delete(123456);
@@ -312,10 +229,7 @@ class _MyAppState extends State<MyApp> {
         suite: 'Apt. 123',
         city: 'Springfield',
         zipCode: '12345-6789',
-        geoLocation: GeoLocation(
-          latitude: 37.1234,
-          longitude: -122.1234,
-        ),
+        geoLocation: GeoLocation(latitude: 37.1234, longitude: -122.1234),
       ),
       company: Company(
         name: 'John Doe Inc.',
@@ -425,6 +339,7 @@ class _MyAppState extends State<MyApp> {
 
   /// Run all Chopper HTTP requests
   Future<void> _runChopperHttpRequests() async {
+    _alice.tag(tag: 'chopper-flow');
     await Future.wait([
       _albumsRequests(),
       _articlesRequests(),
@@ -435,6 +350,7 @@ class _MyAppState extends State<MyApp> {
     ]);
 
     _brokenArticlesRequests();
+    _alice.clearTag();
   }
 
   void _runHttpInspector() {
@@ -447,9 +363,7 @@ class _MyAppState extends State<MyApp> {
       navigatorKey: _alice.getNavigatorKey(),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Alice + Chopper - Example'),
-        ),
+        appBar: AppBar(title: const Text('Alice + Chopper - Example')),
         body: Container(
           padding: const EdgeInsets.all(16),
           child: ListView(
@@ -462,9 +376,7 @@ class _MyAppState extends State<MyApp> {
               ),
               ElevatedButton(
                 onPressed: _runChopperHttpRequests,
-                child: const Text(
-                  'Run Chopper HTTP Requests',
-                ),
+                child: const Text('Run Chopper HTTP Requests'),
               ),
               const SizedBox(height: 8),
               const Text(

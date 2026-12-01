@@ -1,10 +1,4 @@
 import 'package:alice/alice.dart';
-import 'package:alice/core/alice_core.dart';
-import 'package:alice/core/alice_logger.dart';
-import 'package:alice/core/alice_storage.dart';
-import 'package:alice/model/alice_configuration.dart';
-import 'package:alice/model/alice_http_error.dart';
-import 'package:alice/model/alice_http_response.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -18,7 +12,6 @@ void main() {
   late AliceLogger aliceLogger;
 
   setUp(() {
-    TestWidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(MockedData.getLoadingHttpCall());
     registerFallbackValue(AliceHttpError());
     registerFallbackValue(AliceHttpResponse());
@@ -26,12 +19,11 @@ void main() {
     aliceStorage = AliceStorageMock();
     aliceLogger = AliceLoggerMock();
 
-    when(
-      () => aliceStorage.callsStream,
-    ).thenAnswer((_) => const Stream.empty());
+    when(() => aliceStorage.callsStream)
+        .thenAnswer((_) => const Stream.empty());
+    when(() => aliceStorage.getCalls()).thenAnswer((_) => <AliceHttpCall>[]);
     aliceCore = AliceCore(
       configuration: AliceConfiguration(
-        showNotification: false,
         showInspectorOnShake: false,
         storage: aliceStorage,
         logger: aliceLogger,
@@ -57,9 +49,8 @@ void main() {
     });
 
     test("should use storage to add response", () {
-      when(
-        () => aliceStorage.addResponse(any(), any()),
-      ).thenAnswer((_) => () {});
+      when(() => aliceStorage.addResponse(any(), any()))
+          .thenAnswer((_) => () {});
 
       aliceCore.addResponse(AliceHttpResponse(), 0);
 
@@ -76,9 +67,8 @@ void main() {
 
     test("should use storage to get calls stream", () async {
       final calls = [MockedData.getLoadingHttpCall()];
-      when(
-        () => aliceStorage.callsStream,
-      ).thenAnswer((_) => Stream.value(calls));
+      when(() => aliceStorage.callsStream)
+          .thenAnswer((_) => Stream.value(calls));
 
       expect(await aliceCore.callsStream.first, calls);
 

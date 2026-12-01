@@ -1,6 +1,6 @@
-import 'package:alice/model/alice_translation.dart';
-import 'package:alice/utils/alice_parser.dart';
-import 'package:flutter/material.dart';
+import 'package:alice/src/model/translation.dart';
+import 'package:alice/src/utils/alice_parser.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 
@@ -9,7 +9,7 @@ import '../mock/build_context_mock.dart';
 void main() {
   late BuildContext context;
   setUp(() {
-    registerFallbackValue(AliceTranslationKey.accept);
+    registerFallbackValue(TranslationKey.accept);
     context = BuildContextMock();
   });
 
@@ -18,11 +18,19 @@ void main() {
       expect(
         AliceParser.formatBody(
           context: context,
-          body: '{"id": 1, "name": "test}',
+          body: '{"id":1,"name":"test"}',
           contentType: "application/json",
         ),
-        '"{\\"id\\": 1, \\"name\\": \\"test}"',
+        '{\n  "id": 1,\n  "name": "test"\n}',
       );
+    });
+
+    test("should tryDecodeJson correctly", () {
+      expect(AliceParser.tryDecodeJson(null), isNull);
+      expect(AliceParser.tryDecodeJson(''), isNull);
+      expect(AliceParser.tryDecodeJson('{"a":1}'), {'a': 1});
+      expect(AliceParser.tryDecodeJson({'a': 1}), {'a': 1});
+      expect(AliceParser.tryDecodeJson('invalid json'), isNull);
     });
 
     test("should parse unknown body", () {
@@ -32,7 +40,7 @@ void main() {
     test("should parse empty body", () {
       expect(
         AliceParser.formatBody(context: context, body: ''),
-        AliceTranslationKey.callRequestBodyEmpty.toString(),
+        TranslationKey.callRequestBodyEmpty.toString(),
       );
     });
 
@@ -57,7 +65,7 @@ void main() {
     test("should parse unknown content type", () {
       expect(
         AliceParser.getContentType(context: context, headers: {}),
-        AliceTranslationKey.unknown.toString(),
+        TranslationKey.unknown.toString(),
       );
     });
 
