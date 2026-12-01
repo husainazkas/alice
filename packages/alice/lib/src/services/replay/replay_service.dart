@@ -5,7 +5,7 @@ import 'replay_service_stub.dart'
     if (dart.library.js_interop) 'replay_service_web.dart';
 
 import 'package:alice/src/model/alice_http_call.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract class ReplayService {
   factory ReplayService(AliceCore core) => ReplayServiceImpl(core);

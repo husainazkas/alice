@@ -1,6 +1,6 @@
 import 'package:alice/alice.dart';
 import 'package:alice_graphql_client/alice_graphql_client.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 
 void main() => runApp(const MyApp());

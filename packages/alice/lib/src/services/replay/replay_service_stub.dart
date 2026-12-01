@@ -1,7 +1,7 @@
 import 'package:alice/src/core/alice_core.dart';
 import 'package:alice/src/services/replay/replay_service.dart';
 import 'package:alice/src/model/alice_http_call.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ReplayServiceImpl implements ReplayService {
   final AliceCore core;

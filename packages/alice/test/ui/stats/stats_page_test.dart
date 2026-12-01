@@ -5,7 +5,7 @@ import 'package:alice/src/model/alice_http_response.dart';
 import 'package:alice/src/model/alice_http_request.dart';
 import 'package:alice/src/model/alice_http_error.dart';
 import 'package:alice/src/ui/stats/stats_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 

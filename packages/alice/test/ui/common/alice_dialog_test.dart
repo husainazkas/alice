@@ -7,7 +7,7 @@ import 'package:alice/src/ui/common/alice_general_dialog.dart';
 import 'package:alice/src/ui/common/export_format_dialog.dart';
 import 'package:alice/src/ui/common/loading_dialog.dart';
 import 'package:alice/src/ui/common/page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 AliceCore _createTestCore() => AliceCore(configuration: AliceConfiguration());

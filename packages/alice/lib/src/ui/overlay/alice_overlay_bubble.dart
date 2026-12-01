@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:alice/src/model/alice_http_call.dart';
 import 'package:alice/src/services/storage/alice_storage.dart';
 import 'package:alice/src/ui/common/theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Draggable floating overlay bubble displaying live Alice statistics.
 /// Styled to match the Alice HTTP Inspector design language.

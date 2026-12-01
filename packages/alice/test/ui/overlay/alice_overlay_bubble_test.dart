@@ -2,7 +2,7 @@ import 'package:alice/alice.dart';
 import 'package:alice/src/services/overlay/alice_overlay_service.dart';
 import 'package:alice/src/ui/common/theme.dart';
 import 'package:alice/src/ui/overlay/alice_overlay_bubble.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
